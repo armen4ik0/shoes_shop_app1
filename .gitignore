@@ -7,3 +7,4 @@ venv/
 config.ini
 .env
 data/user_import.xlsx
+backups/
