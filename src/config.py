@@ -1,5 +1,6 @@
 import configparser
 import os
+import sys
 
 class Config:
 
@@ -8,7 +9,7 @@ class Config:
     @classmethod
     def load_database_config(cls):
         parser = configparser.ConfigParser()
-        path = os.path.join(cls.BASE_DIR, "config.ini")
+        path = cls.CONFIG_PATH
 
         if not parser.read(path, encoding="utf-8"):
             raise FileNotFoundError("Создай config.ini на основе config.ini.example")
@@ -24,9 +25,16 @@ class Config:
         }
 
     # Пути к файлам (относительно src/)
-    BASE_DIR = os.path.dirname(os.path.dirname(__file__))
-    DATA_DIR = os.path.join(BASE_DIR, 'data')
-    RESOURCES_DIR = os.path.join(BASE_DIR, 'resources')
+    if getattr(sys, "frozen", False):
+        BASE_DIR = os.path.dirname(sys.executable)
+        BUNDLE_DIR = getattr(sys, "_MEIPASS", BASE_DIR)
+    else:
+        BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+        BUNDLE_DIR = BASE_DIR
+
+    CONFIG_PATH = os.path.join(BASE_DIR, "config.ini")
+    DATA_DIR = os.path.join(BUNDLE_DIR, "data")
+    RESOURCES_DIR = os.path.join(BUNDLE_DIR, "resources")
 
     # Иконки и изображения
     ICON_PATH = os.path.join(RESOURCES_DIR, 'icon.png')

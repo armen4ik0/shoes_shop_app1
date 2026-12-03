@@ -8,3 +8,5 @@ config.ini
 .env
 data/user_import.xlsx
 backups/
+build/
+dist/
